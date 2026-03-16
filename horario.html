@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="media.css">
+<title>Recolectar</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#020b16;
+color:white;
+overflow-x:hidden;
+}
+
+/* CONTENEDOR GENERAL */
+
+.wrapper{
+display:flex;
+transition:0.35s;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+height:100vh;
+background:#000b10;
+position:fixed;
+left:-260px;
+top:0;
+transition:0.35s;
+display:flex;
+flex-direction:column;
+}
+
+/* PERFIL */
+
+.profile{
+background:#0f5f70;
+padding:30px;
+text-align:center;
+}
+
+.profile img{
+width:70px;
+height:70px;
+border-radius:50%;
+border:3px solid #ffffff33;
+cursor:pointer;
+}
+
+.profile h2{
+margin-top:10px;
+font-weight:500;
+}
+
+/* MENU ITEMS */
+
+.menu a{
+display:block;
+padding:16px 20px;
+color:white;
+text-decoration:none;
+border-bottom:1px solid #1f2a30;
+}
+
+.menu a:hover{
+background:#0f1c22;
+}
+
+/* CONTENT */
+
+.content{
+width:100%;
+min-height:100vh;
+transition:0.35s;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+align-items:center;
+justify-content:center;
+height:60px;
+background:#2b3138;
+font-size:22px;
+font-weight:bold;
+position:relative;
+}
+
+.hamburger{
+position:absolute;
+left:15px;
+font-size:26px;
+cursor:pointer;
+}
+
+/* BODY */
+
+.container{
+padding:20px;
+}
+
+.title{
+font-size:28px;
+margin-top:10px;
+}
+
+.line{
+height:1px;
+background:#3a3f45;
+margin:20px 0;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+font-size:20px;
+}
+
+.text{
+color:#cfd6dc;
+line-height:1.5;
+margin-top:15px;
+}
+
+/* BUTTON */
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#1f262d;
+padding:15px;
+}
+
+.btn{
+width:100%;
+background:#0f5f70;
+border:none;
+padding:16px;
+font-size:20px;
+font-weight:bold;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* MENU ABIERTO */
+
+.open .sidebar{
+left:0;
+}
+
+.open .content{
+transform:translateX(260px);
+}
+
+/* VISOR DE IMAGEN */
+
+.viewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.viewer img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+ }
+#viewer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: auto; /* Permite desplazarse si la imagen es muy grande */
+}
+
+#viewer img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: cover; /* Ajusta la imagen sin distorsionar */
+}   
+
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="app">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="profile">
+<img src="https://ibb.co/fzysxKF4" id="profilePic">
+<h2>ROSMICHAEL</h2>
+</div>
+
+<div class="menu">
+<a href="#">proxima parada</a>
+<a href="#">Itinerario</a>
+<a href="#">recolectar</a>
+<a href="#">Horario</a>
+<a href="#">Ofertas</a>
+<a href="#">Mi panel</a>
+<a href="#">Portal de Aprendizaje</a>
+<a href="#">Calendario</a>
+<a href="#">Ganancias</a>
+<a href="#">Configuración</a>
+<a href="#">Ayuda</a>
+</div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<div class="header">
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+RECOLECTAR
+</div>
+<div align="center" class="phones">
+    <img src="phones.jpeg" width="90px" height="90px" border-radius="50%" alt="">
+    
+</div>
+<div class="container">
+
+<div class="routeTitle">
+Recolecte una ruta para un bloque de 3 Hora
+</div>
+
+<div class="step">
+<div class="number">1</div><div>Encuentre a un asociado de Amazon para el código de ruta</div>
+
+</div>
+
+<div class="step">
+<div class="number">2</div>
+<div>Localice el estante con su ruta asignada</div>
+</div>
+
+<div class="step">
+<div class="number">3</div>
+<div>Escanee el código de ruta para ver la visión general de su ruta</div>
+</div>
+
+
+<div class="warning">
+⚠ Si no hay rutas, pulse aquí para la descarga.
+</div>
+<div class="bottom">
+<button class="btn">ESCANEAR CODIGO DE RUTA</button>
+</div>
+
+<!-- VISOR FOTO -->
+
+<div class="viewer" id="viewer">
+<img src="https://ibb.co/fzysxKF4">
+</div>
+
+<script>
+
+function toggleMenu(){
+document.getElementById("app").classList.toggle("open");
+}
+
+/* ABRIR FOTO */
+
+document.getElementById("profilePic").onclick = function(){
+document.getElementById("viewer").style.display="flex";
+document.getElementById("viewer").style.justifyContent = "center";
+}
+
+/* CERRAR FOTO */
+
+document.getElementById("viewer").onclick = function(){
+this.style.display="none";
+}
+
+</script>
+
+</body>
+</html>

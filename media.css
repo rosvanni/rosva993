@@ -1,0 +1,35 @@
+h1{
+    color:blue;
+    text-align: right;
+}
+.number {
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    padding: 8px;
+
+    background: #070707;
+    border: 2px solid #fafafa;
+    color: #ffffff;
+    text-align: center;
+
+    font: 15px Arial, sans-serif;
+}
+.routeTitle {
+    font-size: 30px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.viewer {
+    
+    position:sticky;
+    top:200px;
+    left:0;
+    width:60%;
+    height:60%;
+    background:rgba(0,0,0,0);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:1;
+}
